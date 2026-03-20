@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estación Educativa Digital</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="loginScreen">
+
+<div class="login-container">
+
+<h2>Ingreso Estudiantil</h2>
+
+<input type="text" id="usuario" placeholder="Nombre">
+
+<select id="grado">
+<option value="">Seleccione grado</option>
+<option>6°</option>
+<option>7°</option>
+<option>8°</option>
+<option>9°</option>
+<option>10°</option>
+<option>11°</option>
+</select>
+
+<button onclick="entrar()">Ingresar</button>
+
+</div>
+
+</section>
+
+<section id="app">
+
+<header>
+
+<div class="tituloHeader">
+
+<img src="logo.jpeg" id="logoSecreto" class="logoHeader">
+
+<div>
+<h1>Estación Educativa Digital</h1>
+<p>Institución Educativa Antonio Nariño El Morro</p>
+</div>
+
+</div>
+
+<input type="text" id="buscador" placeholder="Buscar materia..." onkeyup="filtrarMaterias()">
+
+<button onclick="cerrarSesion()">Cerrar sesión</button>
+
+</header>
+
+<section class="carousel">
+<button class="prev" onclick="moverSlide(-1)">❮</button>
+
+<div class="slides" id="slides">
+<img src="1.jpeg">
+<img src="2.jpeg">
+<img src="3.jpeg">
+<img src="4.jpeg">
+<img src="5.jpeg">
+<img src="6.jpeg">
+</div>
+
+<button class="next" onclick="moverSlide(1)">❯</button>
+</section>
+
+<section class="cards">
+<div class="card" onclick="mostrarContenido('matematicas')">📐 Matemáticas</div>
+<div class="card" onclick="mostrarContenido('ciencias')">🧪 Ciencias</div>
+<div class="card" onclick="mostrarContenido('historia')">🏛 Historia</div>
+<div class="card" onclick="mostrarContenido('ingles')">🌍 Inglés</div>
+<div class="card" onclick="mostrarContenido('fisica')">⚡ Física</div>
+<div class="card" onclick="mostrarContenido('informatica')">💻 Informática</div>
+</section>
+
+<section class="viewer">
+<div id="resultado">
+<h2>Selecciona una materia</h2>
+</div>
+</section>
+
+<div id="adminPanel" style="display:none;">
+
+<h3>PANEL ADMINISTRADOR</h3>
+
+<input type="password" id="claveAdmin" placeholder="Clave">
+<button onclick="abrirAdmin()">Acceder</button>
+
+<div id="adminContenido" style="display:none;">
+
+<input type="file" id="guiaFile" accept=".pdf">
+
+<select id="materiaAdmin">
+<option value="matematicas">Matemáticas</option>
+<option value="ciencias">Ciencias</option>
+<option value="historia">Historia</option>
+<option value="ingles">Inglés</option>
+<option value="fisica">Física</option>
+<option value="informatica">Informática</option>
+</select>
+
+<button onclick="subirGuia()">Guardar guía PDF</button>
+
+<input type="text" id="filtroCurso" placeholder="Filtrar grado" onkeyup="filtrarCurso()">
+
+<div id="contador"></div>
+<div id="estadisticas"></div>
+<div id="listaEstudiantes"></div>
+
+<button onclick="exportarDatos()">Exportar</button>
+
+</div>
+</div>
+
+<footer>
+<p>© Plataforma educativa oficial • Antonio Nariño el Morro</p>
+</footer>
+
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
